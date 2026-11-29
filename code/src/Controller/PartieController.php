@@ -86,6 +86,12 @@ final class PartieController extends AbstractController
             return $this->redirectToRoute('app_partie_jouer');
         }
 
+        foreach ($p->getJoueurs() as $joueur){
+            if($votes[$joueur] == 'coffee'){
+                dd($votes);
+            }
+        }
+
         if($p->getCurrentTurn() == 1){
             $validite = $p->checkVoteStrict($votes);
         }else if($p->getRegle() == "Stricte"){
