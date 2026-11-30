@@ -1,0 +1,29 @@
+{
+    "joueurs": [
+        "Antoine",
+        "Baptiste"
+    ],
+    "currentFuncIndex": 1,
+    "currentTurn": 2,
+    "regle": "Stricte",
+    "backlog": {
+        "nomProjet": "Bibliothèque en ligne",
+        "fonctionnalites": [
+            {
+                "id": 1,
+                "titre": "Rechercher un livre par titre",
+                "score": 2
+            },
+            {
+                "id": 2,
+                "titre": "Emprunter un livre disponible",
+                "score": null
+            },
+            {
+                "id": 3,
+                "titre": "Recevoir un rappel avant la date de retour",
+                "score": null
+            }
+        ]
+    }
+}

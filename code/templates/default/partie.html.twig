@@ -33,7 +33,7 @@
         <section id="cartes-section" data-joueurs="{{ joueurs|json_encode }}">
             <h3>Choisissez une estimation</h3>
             <div class="deck">
-                {% set valeurs = [0, 1, 2, 3, 5, 8, 13, 20, 40, 100, '?', '☕'] %}
+                {% set valeurs = [0, 1, 2, 3, 5, 8, 13, 20, 40, 100, '☕'] %}
                 {% for val in valeurs %}
                     <button type="button" class="carte">{{ val }}</button>
                 {% endfor %}
@@ -67,7 +67,13 @@
                 const j = joueurs[indexJ];
                 const score = event.currentTarget.textContent.trim();
 
-                votes[j] = score;
+                if (score == '☕'){
+                    votes[j] = 'coffee';
+                }
+                else{
+                    votes[j] = score;
+                }
+
 
                 indexJ++;
                 // il reste des joueurs, on affiche le prochain

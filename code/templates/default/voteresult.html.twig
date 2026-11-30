@@ -13,7 +13,7 @@
 
             <div class="player-slot">
                 <div class="poker-card is-revealed">
-                    <span class="card-value">{{ vote }}</span>
+                    <span class="card-value">{{ vote == 'coffee' ? '☕' : vote }}</span>
                 </div>
                 <span class="player-name">{{ playerName }}</span>
             </div>
@@ -31,7 +31,11 @@
     {% endfor %}
 
     <div class="vote-summary">
-        {% if validite == -1 %}
+        {% if pause == true %}
+            <p>Pause café demandée.</p>
+            <p>Votre partie sera sauvegardée au format JSON et vous retournerez à l'accueil.</p>
+            <a href="{{ path('app_partie_save') }}" class="btn-suite" id="Bt_Save">Sauvegarder la partie</a>
+        {% elseif validite == -1 %}
             <p>Aucun consensus atteint.</p>
             <a href="{{ path('app_partie_jouer') }}" class="btn-suite">Passer au tour suivant</a>
         {% else %}
@@ -41,6 +45,16 @@
     </div>
 
 </div>
+
+<script>
+    saveBt = document.getElementById("Bt_Save");
+    saveBt.addEventListener("click", async function (){
+        console.log("click");
+        setTimeout(() => {
+            window.location.href = "{{ path('app_accueil') }}";
+        }, 500);
+    })
+</script>
 
 <style>
     .poker-board {

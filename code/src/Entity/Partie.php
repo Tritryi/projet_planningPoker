@@ -103,6 +103,7 @@ class Partie
         $fct = $this->getBacklog()->getFonctionnalite($this->getCurrentFuncIndex());
         $fct->setScore($value);
         $this->setCurrentFuncIndex($this->getCurrentFuncIndex()+1);
+        $this->setCurrentTurn(1);
         return $value;
     }
 
@@ -136,10 +137,33 @@ class Partie
                 $fct = $this->getBacklog()->getFonctionnalite($this->getCurrentFuncIndex());
                 $fct->setScore($k);
                 $this->setCurrentFuncIndex($this->getCurrentFuncIndex()+1);
+                $this->setCurrentTurn(1);
                 return (int)$k;
             }
         }
         $this->setCurrentTurn($this->getCurrentTurn()+1);
         return -1;
+    }
+
+    /**
+     * Lorsqu'une carte café a été détectée, détermine si tous les joueurs souahitent mettre la partie en pause.
+     *      - true si tous les joueurs ont mis la carte café
+     *      - false si l'avis d'au moins un joueur diffère -> invalide le vote
+     *
+     * Parcours la liste des votes entrés, si une seule valeur diffère des autres, on incrémente les tours et on retourne une invalidité.
+     * Sinon, on indique que tous les joueurs souhaitent mettre la partie en pause et on ne compte pas le tour.
+     * @param array $scores
+     * @return boolean
+     */
+    public function checkForPause(array $scores): bool
+    {
+        $value = 'coffee';
+        foreach ($scores as $s) {
+            if ($s != $value) {
+                $this->setCurrentTurn($this->getCurrentTurn()+1);
+                return false;
+            }
+        }
+        return true;
     }
 }

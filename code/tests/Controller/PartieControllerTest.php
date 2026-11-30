@@ -83,6 +83,7 @@ final class PartieControllerTest extends WebTestCase
         $this->assertSame($result, 5);
         $this->assertSame($partie->getCurrentFuncIndex(), 1);
         $this->assertSame($backlog->fonctionnalites[0]->getScore(), 5);
+        $this->assertSame($partie->getCurrentTurn(), 1);
     }
 
     public function test_CA_03_1_majorite_absolue_echec_premier_tour(): void
@@ -152,5 +153,34 @@ final class PartieControllerTest extends WebTestCase
         $this->assertSame($partie->getCurrentTurn(), 2);
     }
 
+    public function test_CA_08_1_carte_cafe_reussite() : void
+    {
+        $partie = new Partie(["Antoine", "Baptiste", "Céline"]);
+        $partie->setCurrentTurn(1);
+        $partie->setRegle("Maj absolue");
+        $backlog = new Backlog("Projet", [new Fonctionnalite(1, "Première tâche"), new Fonctionnalite(2, "Deuxième tâche")]);
+        $votes = ['coffee','coffee','coffee'];
+
+        $result = $partie->checkForPause($votes);
+
+        $this->assertSame($result, true);
+        $this->assertSame($partie->getCurrentFuncIndex(), 0);
+        $this->assertSame($partie->getCurrentTurn(), 1);
+    }
+
+    public function test_CA_08_2_carte_cafe_echec() : void
+    {
+        $partie = new Partie(["Antoine", "Baptiste", "Céline"]);
+        $partie->setCurrentTurn(1);
+        $partie->setRegle("Maj absolue");
+        $backlog = new Backlog("Projet", [new Fonctionnalite(1, "Première tâche"), new Fonctionnalite(2, "Deuxième tâche")]);
+        $votes = ['coffee',3,5];
+
+        $result = $partie->checkForPause($votes);
+
+        $this->assertSame($result, false);
+        $this->assertSame($partie->getCurrentFuncIndex(), 0);
+        $this->assertSame($partie->getCurrentTurn(), 2);
+    }
 
 }
