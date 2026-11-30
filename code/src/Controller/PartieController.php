@@ -7,6 +7,8 @@ use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\Serializer\Exception\MissingConstructorArgumentsException;
+use Symfony\Component\Serializer\Exception\NotEncodableValueException;
 use Symfony\Component\Serializer\SerializerInterface;
 use App\Entity\Partie;
 use App\Entity\Backlog;
@@ -33,8 +35,23 @@ final class PartieController extends AbstractController
                 $session->set('error', "Backlog incorrect, veuillez vérifier les champs");
                 $error = true;
             }
-        } catch (\Throwable $th) {
-            $session->set('error', "$th");
+        } catch (NotEncodableValueException $e) {
+            $session->set('error', "Fichier JSON incorrect. Veuillez vérifier sa syntaxe.");
+            $error = true;
+        }
+        catch (MissingConstructorArgumentsException $e) {
+            $targetClass = $e->getClass();
+
+            if($targetClass == "App\Entity\Backlog"){
+                $session->set('error',"Fichier JSON incorrect. Vérifiez qu'il s'agisse d'un backlog et que ses champs soient remplis convenablement.");
+            }
+            elseif ($targetClass == "App\Entity\Fonctionnalite"){
+                $session->set('error',"Erreur dans le backlog. Vérifiez que chaque fonctionnalité dispose de champs 'id' et 'titre' remplis.");
+            }
+            $error = true;
+        }
+        catch (\Throwable $th) {
+            $session->set('error', $th->getMessage());
             $error = true;
         }
 
@@ -51,6 +68,25 @@ final class PartieController extends AbstractController
         else
             return $this->redirectToRoute('app_accueil');
 
+    }
+
+    #[Route('/partie/reprendre',
+        name: 'app_partie_reprendre',
+        methods: ['POST'],)]
+    public function reprendre(Request $request, SerializerInterface $serialiser): Response{
+        $session = $request->getSession();
+
+        try {
+            $p = $serialiser->deserialize(file_get_contents($request->files->get("file")), Partie::class, "json");
+            $session->set('partie', $p);
+            $session->set('backlog', $p->getBacklog());
+            $session->set('error', null);
+            return $this->redirectToRoute('app_partie_jouer');
+
+        } catch (\Throwable $th) {
+            $session->set('error', "Fichier JSON incorrect. Vérifiez qu'il s'agisse de données de sauvegarde et que ces dernières n'ont pas été altérées.");
+            return $this->redirectToRoute('app_accueil');
+        }
     }
 
     #[Route('/partie/jouer',
@@ -172,7 +208,7 @@ final class PartieController extends AbstractController
         return $response;
     }
 
-    private function checkBacklogValidity($backlog){
+    private function checkBacklogValidity(Backlog $backlog){
         return true;
         if(!$backlog->getNomProjet()){
             return false;

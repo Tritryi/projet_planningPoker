@@ -29,11 +29,29 @@
                 Lancer la partie
             </button>
         </form>
-
-        {% if app.session.get('error') %}
-            <p> {{app.session.get('error')}} </p>
-        {% endif %}
     </div>
+
+    <div class="poker-wrapper">
+        <h1>Reprendre une partie en cours</h1>
+
+        <form method="POST" action="{{ path('app_partie_reprendre') }}" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="savefile">Importer une sauvegarde :</label>
+                <input id="savefile" type="file" name="file" accept=".json" required>
+            </div>
+
+            <button type="submit" class="btn-submit">
+                Reprendre la partie
+            </button>
+        </form>
+    </div>
+
+    {% if app.session.get('error') %}
+        <div class="poker-wrapper">
+            <h1>Erreur lors de la création de la partie</h1>
+            <p> {{app.session.get('error')}} </p>
+        </div>
+    {% endif %}
 
     <script>
         // sélection des élements HTML.
