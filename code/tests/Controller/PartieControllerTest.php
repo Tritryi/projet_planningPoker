@@ -83,6 +83,7 @@ final class PartieControllerTest extends WebTestCase
         $this->assertSame($result, 5);
         $this->assertSame($partie->getCurrentFuncIndex(), 1);
         $this->assertSame($backlog->fonctionnalites[0]->getScore(), 5);
+        $this->assertSame($partie->getCurrentTurn(), 1);
     }
 
     public function test_CA_03_1_majorite_absolue_echec_premier_tour(): void

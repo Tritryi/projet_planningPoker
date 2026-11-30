@@ -81,6 +81,9 @@ final class PartieController extends AbstractController
     public function voter(Request $request): Response{
         $votes = json_decode($request->request->get('votes'), true);
         $p = $request->getSession()->get('partie');
+        $b = $request->getSession()->get('backlog');
+        $validite = 0;
+        $pause = false;
 
         if(count($votes) == 0){
             return $this->redirectToRoute('app_partie_jouer');
@@ -88,22 +91,25 @@ final class PartieController extends AbstractController
 
         foreach ($p->getJoueurs() as $joueur){
             if($votes[$joueur] == 'coffee'){
-                dd($votes);
+                $validite = -1;
+                $pause = $p->checkForPause($votes);
             }
         }
 
-        if($p->getCurrentTurn() == 1){
-            $validite = $p->checkVoteStrict($votes);
-        }else if($p->getRegle() == "Stricte"){
-            $validite = $p->checkVoteStrict($votes);
-        }else{
-            $validite = $p->checkVoteAbsolute($votes);
+        if($validite != -1){
+            if($p->getCurrentTurn() == 1){
+                $validite = $p->checkVoteStrict($votes);
+            }else if($p->getRegle() == "Stricte"){
+                $validite = $p->checkVoteStrict($votes);
+            }else{
+                $validite = $p->checkVoteAbsolute($votes);
+            }
         }
-
 
         $request->getSession()->set('validite', $validite);
         return $this->redirectToRoute('app_partie_resultatvote',[
             'votes' => $votes,
+            'pause' => $pause,
         ]);
     }
 
@@ -112,6 +118,7 @@ final class PartieController extends AbstractController
         return $this->render('default/voteresult.html.twig',[
             'votes' => $request->query->all('votes'),
             'validite' => $request->getSession()->get('validite'),
+            'pause' => $request->query->get('pause'),
         ]);
     }
 
@@ -139,6 +146,26 @@ final class PartieController extends AbstractController
         $disposition = HeaderUtils::makeDisposition(
             HeaderUtils::DISPOSITION_ATTACHMENT,
             'Backlog_Complet.json'
+        );
+        $response->headers->set('Content-Disposition', $disposition);
+
+        return $response;
+    }
+
+    #[Route('/partie/save', name: 'app_partie_save', methods: ['GET'])]
+    public function save(Request $request, SerializerInterface $serializer): Response{
+        $p = $request->getSession()->get('partie');
+
+        $partieJson = $serializer->serialize($p, 'json', [
+            'json_encode_options' => JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE, // pretty print + utf8
+        ]);
+
+        $response = JsonResponse::fromJsonString($partieJson);
+
+        // Force le téléchargement
+        $disposition = HeaderUtils::makeDisposition(
+            HeaderUtils::DISPOSITION_ATTACHMENT,
+            'sauvegarde.json'
         );
         $response->headers->set('Content-Disposition', $disposition);
 
