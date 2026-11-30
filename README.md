@@ -11,3 +11,16 @@ scripts/buildapp.sh // Sur Linux
 
 .\scripts\buildapp.bat // Sur Windows
 ```
+
+# Format du backlog
+```json
+{
+  "nomProjet": "nom du projet",
+  "fonctionnalites": [
+    { "id": 1, "titre": "fonctionnalité 1" },
+    { "id": 2, "titre": "fonctionnalité 2" },
+    ...
+  ]
+}
+```
+NB : Une fois le backlog estimé, un champ score sera ajouté à la fin de chaque fonctionnalité.
