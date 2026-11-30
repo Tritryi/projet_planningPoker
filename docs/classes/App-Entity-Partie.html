@@ -220,6 +220,13 @@ actions comme vérifier la validité des votes ou suivre le cours de la partie.<
 </dt>
 
             <dt class="phpdocumentor-table-of-contents__entry -method -public">
+    <a class="" href="classes/App-Entity-Partie.html#method_checkForPause">checkForPause()</a>
+    <span>
+                                &nbsp;: bool    </span>
+</dt>
+<dd>Lorsqu&#039;une carte café a été détectée, détermine si tous les joueurs souahitent mettre la partie en pause.</dd>
+
+            <dt class="phpdocumentor-table-of-contents__entry -method -public">
     <a class="" href="classes/App-Entity-Partie.html#method_checkVoteAbsolute">checkVoteAbsolute()</a>
     <span>
                                 &nbsp;: int    </span>
@@ -551,6 +558,65 @@ actions comme vérifier la validité des votes ou suivre le cours de la partie.<
             -public
                                                         "
 >
+    <h4 class="phpdocumentor-element__name" id="method_checkForPause">
+        checkForPause()
+        <a href="classes/App-Entity-Partie.html#method_checkForPause" class="headerlink"><i class="fas fa-link"></i></a>
+
+    </h4>
+    <aside class="phpdocumentor-element-found-in">
+    <abbr class="phpdocumentor-element-found-in__file" title="code/src/Entity/Partie.php"><a href="files/code-src-entity-partie.html"><abbr title="code/src/Entity/Partie.php">Partie.php</abbr></a></abbr>
+    :
+    <span class="phpdocumentor-element-found-in__line">158</span>
+
+    </aside>
+
+        <p class="phpdocumentor-summary">Lorsqu&#039;une carte café a été détectée, détermine si tous les joueurs souahitent mettre la partie en pause.</p>
+
+    <code class="phpdocumentor-code phpdocumentor-signature ">
+    <span class="phpdocumentor-signature__visibility">public</span>
+                    <span class="phpdocumentor-signature__name">checkForPause</span><span>(</span><span class="phpdocumentor-signature__argument"><span class="phpdocumentor-signature__argument__type">array&lt;string|int, mixed&gt;&nbsp;</span><span class="phpdocumentor-signature__argument__name">$scores</span></span><span>)</span><span> : </span><span class="phpdocumentor-signature__response_type">bool</span></code>
+
+    <div class="phpdocumentor-label-line">
+        </div>
+    
+        <section class="phpdocumentor-description"><ul>
+<li>true si tous les joueurs ont mis la carte café
+<ul>
+<li>false si l'avis d'au moins un joueur diffère -&gt; invalide le vote</li>
+</ul>
+</li>
+</ul>
+<p>Parcours la liste des votes entrés, si une seule valeur diffère des autres, on incrémente les tours et on retourne une invalidité.
+Sinon, on indique que tous les joueurs souhaitent mettre la partie en pause et on ne compte pas le tour.</p>
+</section>
+
+        <h5 class="phpdocumentor-argument-list__heading">Parameters</h5>
+    <dl class="phpdocumentor-argument-list">
+                    <dt class="phpdocumentor-argument-list__entry">
+                <span class="phpdocumentor-argument-list__argument__name">$scores</span>
+                : <span class="phpdocumentor-argument-list__argument__type">array&lt;string|int, mixed&gt;</span>
+                            </dt>
+            <dd class="phpdocumentor-argument-list__definition">
+                
+            </dd>
+            </dl>
+
+    
+
+        
+    
+            <section>
+        <h5 class="phpdocumentor-return-value__heading">Return values</h5>
+        <span class="phpdocumentor-signature__response_type">bool</span>
+            </section>
+
+</article>
+                    <article
+        class="phpdocumentor-element
+            -method
+            -public
+                                                        "
+>
     <h4 class="phpdocumentor-element__name" id="method_checkVoteAbsolute">
         checkVoteAbsolute()
         <a href="classes/App-Entity-Partie.html#method_checkVoteAbsolute" class="headerlink"><i class="fas fa-link"></i></a>
@@ -559,7 +625,7 @@ actions comme vérifier la validité des votes ou suivre le cours de la partie.<
     <aside class="phpdocumentor-element-found-in">
     <abbr class="phpdocumentor-element-found-in__file" title="code/src/Entity/Partie.php"><a href="files/code-src-entity-partie.html"><abbr title="code/src/Entity/Partie.php">Partie.php</abbr></a></abbr>
     :
-    <span class="phpdocumentor-element-found-in__line">122</span>
+    <span class="phpdocumentor-element-found-in__line">123</span>
 
     </aside>
 
@@ -1104,6 +1170,7 @@ Sinon, on entre l'estimation de la fonctionnalité et on incrémente l'index de 
             <li>
                 <ul class="phpdocumentor-list -clean">
                                             <li class=""><a href="classes/App-Entity-Partie.html#method___construct">__construct()</a></li>
+                                            <li class=""><a href="classes/App-Entity-Partie.html#method_checkForPause">checkForPause()</a></li>
                                             <li class=""><a href="classes/App-Entity-Partie.html#method_checkVoteAbsolute">checkVoteAbsolute()</a></li>
                                             <li class=""><a href="classes/App-Entity-Partie.html#method_checKVoteStrict">checKVoteStrict()</a></li>
                                             <li class=""><a href="classes/App-Entity-Partie.html#method_getBacklog">getBacklog()</a></li>
