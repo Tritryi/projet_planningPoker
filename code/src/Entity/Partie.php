@@ -68,7 +68,10 @@ class Partie
 
     public function setRegle(string $regle): void
     {
-        $this->regle = $regle;
+        if (!in_array($regle, ["strict", "absolu"], true)) {
+            throw new \InvalidArgumentException("Mode de jeu non existant");
+        }
+            $this->regle = $regle;
     }
 
     public function getBacklog(): Backlog
