@@ -50,7 +50,7 @@ final class PartieControllerTest extends WebTestCase
         // Arrange
         $partie = new Partie(["Antoine", "Baptiste", "Céline"]); // currentFuncIndex initialisé à 0
         $partie->setCurrentTurn(1);
-        $partie->setRegle("Stricte");
+        $partie->setRegle("strict");
         $backlog = new Backlog("Projet", [new Fonctionnalite(1, "Première tâche"), new Fonctionnalite(2, "Deuxième tâche")]);
         $partie->setBacklog($backlog);
         $votes = [3,5,5];
@@ -70,7 +70,7 @@ final class PartieControllerTest extends WebTestCase
         // Arrange
         $partie = new Partie(["Antoine", "Baptiste", "Céline"]); // currentFuncIndex initialisé à 0
         $partie->setCurrentTurn(2);
-        $partie->setRegle("Maj absolue");
+        $partie->setRegle("absolu");
         $backlog = new Backlog("Projet", [new Fonctionnalite(1, "Première tâche"), new Fonctionnalite(2, "Deuxième tâche")]);
         $partie->setBacklog($backlog);
         $votes = [3,5,5];
@@ -91,7 +91,7 @@ final class PartieControllerTest extends WebTestCase
         // Arrange
         $partie = new Partie(["Antoine", "Baptiste", "Céline"]); // currentFuncIndex initialisé à 0
         $partie->setCurrentTurn(1);
-        $partie->setRegle("Maj absolue");
+        $partie->setRegle("absolu");
         $backlog = new Backlog("Projet", [new Fonctionnalite(1, "Première tâche"), new Fonctionnalite(2, "Deuxième tâche")]);
         $partie->setBacklog($backlog);
         $votes = [3,3,5];
@@ -110,7 +110,7 @@ final class PartieControllerTest extends WebTestCase
     {
         $partie = new Partie(["Antoine", "Baptiste", "Céline", "Richard"]);
         $partie->setCurrentTurn(2);
-        $partie->setRegle("Maj absolue");
+        $partie->setRegle("absolu");
         $backlog = new Backlog("Projet", [new Fonctionnalite(1, "Première tâche"), new Fonctionnalite(2, "Deuxième tâche")]);
         $partie->setBacklog($backlog);
         $votes = [3,3,5,5];
@@ -126,7 +126,7 @@ final class PartieControllerTest extends WebTestCase
     {
         $partie = new Partie(["Antoine", "Baptiste", "Céline"]);
         $partie->setCurrentTurn(1);
-        $partie->setRegle("Maj absolue");
+        $partie->setRegle("absolu");
         $backlog = new Backlog("Projet", [new Fonctionnalite(1, "Première tâche"), new Fonctionnalite(2, "Deuxième tâche")]);
         $partie->setBacklog($backlog);
         $votes = [3,3,3];
@@ -142,7 +142,7 @@ final class PartieControllerTest extends WebTestCase
     {
         $partie = new Partie(["Antoine", "Baptiste", "Céline"]);
         $partie->setCurrentTurn(1);
-        $partie->setRegle("Maj absolue");
+        $partie->setRegle("absolu");
         $backlog = new Backlog("Projet", [new Fonctionnalite(1, "Première tâche"), new Fonctionnalite(2, "Deuxième tâche")]);
         $votes = [8,3,5];
 
@@ -157,7 +157,7 @@ final class PartieControllerTest extends WebTestCase
     {
         $partie = new Partie(["Antoine", "Baptiste", "Céline"]);
         $partie->setCurrentTurn(1);
-        $partie->setRegle("Maj absolue");
+        $partie->setRegle("absolu");
         $backlog = new Backlog("Projet", [new Fonctionnalite(1, "Première tâche"), new Fonctionnalite(2, "Deuxième tâche")]);
         $votes = ['coffee','coffee','coffee'];
 
@@ -172,7 +172,7 @@ final class PartieControllerTest extends WebTestCase
     {
         $partie = new Partie(["Antoine", "Baptiste", "Céline"]);
         $partie->setCurrentTurn(1);
-        $partie->setRegle("Maj absolue");
+        $partie->setRegle("absolu");
         $backlog = new Backlog("Projet", [new Fonctionnalite(1, "Première tâche"), new Fonctionnalite(2, "Deuxième tâche")]);
         $votes = ['coffee',3,5];
 
