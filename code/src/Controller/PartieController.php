@@ -22,6 +22,7 @@ final class PartieController extends AbstractController
         methods: ['POST'],)]
     public function partie(Request $request, SerializerInterface $serialiser): Response{
         $nomsJoueurs = $request->request->all('joueurs');
+        $mode = $request->request->get('mode');
         $session = $request->getSession();
         $error = false;
 
@@ -60,7 +61,7 @@ final class PartieController extends AbstractController
 
             $p = new Partie($nomsJoueurs);
             $p->setBacklog($backlog);
-            $p->setRegle("Stricte");
+            $p->setRegle($mode);
             $session->set('partie', $p);
 
             return $this->redirectToRoute('app_partie_jouer');
@@ -133,9 +134,7 @@ final class PartieController extends AbstractController
         }
 
         if($validite != -1){
-            if($p->getCurrentTurn() == 1){
-                $validite = $p->checkVoteStrict($votes);
-            }else if($p->getRegle() == "Stricte"){
+            if($p->getCurrentTurn() == 1 || $p->getRegle() == "strict"){
                 $validite = $p->checkVoteStrict($votes);
             }else{
                 $validite = $p->checkVoteAbsolute($votes);

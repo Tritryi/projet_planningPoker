@@ -19,6 +19,19 @@
                     <option value="5">5 joueurs</option>
                     <option value="6">6 joueurs</option>
                 </select>
+
+                <label for="mode">Choisir un mode de jeu</label>
+                <select id="mode" class="form-control" name="mode">
+                    <option value="" disabled selected>Choisir...</option>
+                    <option value="strict">Mode Strict</option>
+                    <option value="absolu">Mode absolue</option>
+                </select>
+                <p>
+                    Ndt :
+                    - en strict, pour qu'une fonctionnalité soit acceptée tous les joueurs doivent être unanimes quelque soit le tour
+                    - en absolue : le premier tour est stricte, de cette manière si une unanimité existe elle est acceptée. Les autres tours
+                    se jouent en majorité absolue, on sélectionne le score si une majorité se dessine.
+                </p>
             </div>
 
             <div id="liste_champs_joueurs" class="form-group">
