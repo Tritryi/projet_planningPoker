@@ -5,7 +5,7 @@
     ],
     "currentFuncIndex": 1,
     "currentTurn": 2,
-    "regle": "Stricte",
+    "regle": "strict",
     "backlog": {
         "nomProjet": "Bibliothèque en ligne",
         "fonctionnalites": [
