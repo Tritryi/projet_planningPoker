@@ -11,7 +11,7 @@ sudo scripts/buildapp.sh
 cd code
 composer install
 symfony server:start
-firefox 127.0.0.1:8000
+firefox 127.0.0.1:8000 (ou simplement ouvrir le navigateur)
 ```
 
 # Format des fichiers JSON
