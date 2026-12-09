@@ -3,11 +3,15 @@
 Repository pour le projet d'application de planning poker du cours de Conception de Projets Agiles.
 
 # Procédure lancement application
-Utiliser ces scripts permet de faire tourner l'application sur sa machine (attention, certains packages notamment symfony-cli sont probablement à installer à côté)
+Utiliser ces commandes dans l'ordre pour lancer l'application et/ou les tests.
 ```
-scripts/buildapp.sh // Sur Linux
-
-.\scripts\buildapp.bat // Sur Windows
+git clone git@github.com:Tritryi/projet_planningPoker.git
+cd projet_planningPoker
+sudo scripts/buildapp.sh
+cd code
+composer install
+symfony server:start
+firefox 127.0.0.1:8000
 ```
 
 # Format des fichiers JSON
