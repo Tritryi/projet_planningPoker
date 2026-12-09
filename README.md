@@ -68,8 +68,14 @@ NB : Une fois le backlog estimé, un champ score sera ajouté à la fin de chaqu
 
 # Documentation
 Le fichier de rendu [`docs/retrospective.md`](https://github.com/Tritryi/projet_planningPoker/blob/main/docs/retrospectives.md) se trouve dans le même dossier que la documentation du code.
-Pour la documentation nous avons utilisé phpdocumentor qui génère une documentation html automatiquement dans la CI. Nous avons également hébergé la documentation à l'aide de Github pages à [cette adresse](https://tritryi.github.io/projet_planningPoker/).
+Pour la documentation, nous avons utilisé phpdocumentor qui génère une documentation html automatiquement dans la CI. Nous avons également hébergé la documentation à l'aide de Github pages à [cette adresse](https://tritryi.github.io/projet_planningPoker/).
 
 # Choix & limites
 
-TODO
+Pour le développement de ce projet, nous avons décidé de réaliser une application web à l'aide de Symfony. </br>
+Utiliser Symfony pour le développement, nous a permis de partir sur des bases communes, ayant tous deux déjà eu une expérience de développement en PHP avec Framework. De plus, L'utilisation de Symfony nous a permis de pouvoir mieux segmenter le code en adoptant une architecture MVC. Ainsi, nous avons pu aisément séparer la partie logique de l'application avec les entités et les controllers et la partie affichage avec les templates twig. Cela sans avoir besoin d'avoir une application dédiée pour le back-end et une pour le front-end. </br>
+Finalement, en plus de nous permettre d'avoir une architecture fiable pour l'application, Symfony nous a simplifié la partie de tests, PHPUnit étant inclu nativement.
+
+Quelques limites du projet seraient notamment vis-à-vis de sa mise en place. En effet, Symfony ne permettant pas de créer des exécutables, si quelqu'un souhaite seulement utiliser l'application, il devra tout de même installer les paquets nécessaires au développement sur Symfony (PHP, composer et Symfony CLI). </br>
+Une autre serait de ne pas avoir pour le moment pu déployer l'application en ligne. L'application tournant en local, nous perdons un petit peu le principe du fonctionnement classique du client/serveur des applications web. De plus, si à l'avenir, nous souhaitons faire fonctionner l'application avec une base de données, l'hébergement serait quelque chose de primordial. </br>
+Finalement, une dernière limite serait par rapport à la mise en multijoueur du jeu. Symfony fonctionnant avec PHP, les scripts ne s'exécutent pas en temps réel. Ce principe aurait rendu laborieux la mise en place d'un système multijoueur même avec l'implémentation de technologies JS comme les sockets.
