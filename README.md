@@ -13,6 +13,7 @@ composer install
 symfony server:start
 firefox 127.0.0.1:8000 (ou simplement ouvrir le navigateur)
 ```
+Procédure testée sur une machine Debian 13 neuve ✅
 
 # Format des fichiers JSON
 ## Backlog
