@@ -15,6 +15,23 @@ firefox 127.0.0.1:8000 (ou simplement ouvrir le navigateur)
 ```
 Procédure testée sur une machine Debian 13 neuve ✅
 
+# Quelques détails sur l'arborescence
+Ci-dessous les points de l'arborescence qui diffèrent légérement dans notre projet de par l'utilisation de Symfony.
+```
+.
+├── README.md             
+├── AI_LOG.md             
+├── src/ ...              # chez nous : code/src/ pour les fichiers php
+├── tests/ ...            # chez nous : code/tests/, seul code/tests/Controller/PartieControllerTest/php contient des tests
+├── exemples/             
+├── rendus/               
+├── docs/                 # contient toute la doc de phpDocumentor
+│   ├── adr/              # ADR-01 et ADR-02 (au moins)
+│   ├── retrospectives.md 
+│   └── rapport.pdf       
+└── fichier(s) de CI      # dans .github/workflows/
+```
+
 # Format des fichiers JSON
 ## Backlog
 ```json
