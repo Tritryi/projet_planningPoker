@@ -1,6 +1,6 @@
 ![example workflow](https://github.com/Tritryi/projet_planningPoker/actions/workflows/ci.yaml/badge.svg)
 # projet_planningPoker
-Repository pour le projet d'application de planning poker du cours de Conception de Projets Agiles.
+Projet application web permettant de simuler une partie de planning poker sur une seule et unique machine. Deux modes de jeux disponibles : strict et majorité absolue. L'application tourne entièrement sur Symfony et les structures de fichier à utiliser sont dans [./exemples](https://github.com/Tritryi/projet_planningPoker/tree/main/exemples)
 
 # Procédure lancement application
 Utiliser ces commandes dans l'ordre pour lancer l'application et/ou les tests.
